@@ -1,0 +1,52 @@
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.By.ByLinkText;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+//import org.testng.Assert;
+
+public class Web_Driver_Locators {
+
+	public static void main(String[] args) {
+		WebDriver driver = new ChromeDriver();
+		
+		//Login Page
+	driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+	driver.get("https://rahulshettyacademy.com/locatorspractice/");
+	System.out.println(driver.getTitle());
+				
+    driver.findElement(By.id("inputUsername")).sendKeys("rahul");
+    driver.findElement(By.name("inputPassword")).sendKeys("hello123");
+    driver.findElement(By.className("signInBtn")).click();
+	System.out.println(driver.findElement(By.cssSelector("p.error")).getText());
+
+	//Forgot password
+	driver.findElement(By.linkText("Forgot your password?")).click();
+	driver.findElement(By.xpath("//input[@placeholder='Name']")).sendKeys("Divya");
+	driver.findElement(By.xpath("//input[@placeholder='Email']")).sendKeys("divyatomk4@gmail.com");
+	driver.findElement(By.xpath("//input[@placeholder='Phone Number']")).sendKeys("0987654321");
+	driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+	driver.findElement(By.className("reset-pwd-btn")).click();
+	System.out.println(driver.findElement(By.xpath("//p[@class='infoMsg']")).getText());
+	driver.findElement(By.className("go-to-login-btn")).click();
+	
+	//Back to Login Page
+	driver.findElement(By.cssSelector("#inputUsername")).sendKeys("Rahul");
+	driver.findElement(By.cssSelector("input[placeholder='Password']")).sendKeys("rahulshettyacademy");
+	driver.findElement(By.id("chkboxOne")).click();
+	driver.findElement(By.id("chkboxTwo")).click();
+	driver.findElement(By.className("signInBtn")).click();
+	
+	//Print the details in the dashboard
+	System.out.println(driver.findElement(By.xpath("//p[normalize-space()='You are successfully logged in.']")).getText());
+	//Assert.assertEquals(driver.findElement(By.xpath("//p[normalize-space()='You are successfully logged in.']")).getText());
+	
+	
+	//Logout
+	driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+	driver.findElement(By.className("logout-btn")).click();
+	
+	
+}
+}
